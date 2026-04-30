@@ -3,13 +3,8 @@ import "./App.css";
 import { Tasks } from "./components/Tasks";
 
 function App() {
-  const [todos, setTodos] = useState([
-    {
-      task: "Task 1",
-      id: "pop",
-      state: "active",
-    },
-  ]);
+  const [todos, setTodos] = useState([]);
+
   const [inputValue, setInputValue] = useState("");
 
   function addToDo() {
@@ -41,7 +36,14 @@ function App() {
         </div>
 
         {todos.map((todo) => {
-          return <Tasks todo={todo} key={todo.id} />;
+          return (
+            <Tasks
+              todo={todo}
+              todos={todos}
+              setTodos={setTodos}
+              key={todo.id}
+            />
+          );
         })}
       </div>
     </>
