@@ -1,18 +1,25 @@
 import { useState } from "react";
 import "./App.css";
+import { Tasks } from "./components/Tasks";
 
 function App() {
-  const [todo, setTodo] = useState([]);
+  const [todos, setTodos] = useState([
+    {
+      task: "Task 1",
+      id: "pop",
+      state: "active",
+    },
+  ]);
   const [inputValue, setInputValue] = useState("");
 
   function addToDo() {
-    setTodo([
+    setTodos([
       {
         task: inputValue,
         id: crypto.randomUUID(),
         state: "active",
       },
-      ...todo,
+      ...todos,
     ]);
     setInputValue("");
   }
@@ -33,12 +40,8 @@ function App() {
           <button onClick={addToDo}>Add +</button>
         </div>
 
-        {todo.map((todoTask) => {
-          return (
-            <div key={todoTask.id}>
-              <p>{todoTask.task}</p>
-            </div>
-          );
+        {todos.map((todo) => {
+          return <Tasks todo={todo} key={todo.id} />;
         })}
       </div>
     </>
