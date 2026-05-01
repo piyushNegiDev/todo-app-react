@@ -1,13 +1,19 @@
+.input::placeholder {
+  color: white;
+}
+
+.input-container {
+  margin-bottom: 50px;
+}
+
 .input {
+    color: white;
   padding: 13px 50px;
   font-size: 18px;
   text-align: center;
   border-radius: 10px;
-  border: 2px solid white;
-  border-radius: 10px;
-  border: 2px solid white;
+  border: 1px solid white;
   background-color: black;
-  color: white;
   margin-right: 20px;
 }
 
@@ -15,7 +21,7 @@
   padding: 13px 20px;
   font-size: 18px;
   border-radius: 10px;
-  border: 2px solid white;
+  border: 1px solid white;
   background-color: black;
   color: white;
 }

@@ -54,7 +54,15 @@ export function Tasks({ todo, todos, setTodos }) {
         }}
       />
 
+      <span
+        className={completed ? "completed task" : "task"}
+        style={{ display: !isUpdating ? "inline-block" : "none" }}
+      >
+        {todo.task}
+      </span>
+
       <input
+        className="checkbox"
         type="checkbox"
         checked={completed}
         onChange={() => {}}
@@ -64,14 +72,8 @@ export function Tasks({ todo, todos, setTodos }) {
         }}
       />
 
-      <span
-        className={completed ? "completed" : "active"}
-        style={{ display: !isUpdating ? "inline" : "none" }}
-      >
-        {todo.task}
-      </span>
-
       <button
+        className="edit-btn"
         onClick={() => {
           setIsUpdating((prev) => !prev);
           updateTodo();
@@ -80,7 +82,9 @@ export function Tasks({ todo, todos, setTodos }) {
         {isUpdating ? "Save" : "Edit"}
       </button>
 
-      <button onClick={deleteTask}>Delete</button>
+      <button className="delete-btn" onClick={deleteTask}>
+        Delete
+      </button>
     </div>
   );
 }

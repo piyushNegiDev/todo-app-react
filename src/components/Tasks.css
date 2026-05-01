@@ -1,7 +1,67 @@
+.todo {
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+}
+
+.task {
+  font-size: 20px;
+  margin: 0px 20px;
+  width: 500px;
+  border: 1px solid white;
+  background-color: black;
+  padding: 10px 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
 .completed {
   text-decoration: line-through;
 }
 
 .update-input {
   width: 50px;
+}
+
+input[type="checkbox"] {
+  appearance: none; /* Hide default */
+  width: 20px;
+  height: 20px;
+  border: 2px solid white;
+  border-radius: 4px;
+  position: relative;
+}
+
+input[type="checkbox"]:checked {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+/* Custom checkmark using ::after */
+input[type="checkbox"]:checked::after {
+  content: "✓";
+  color: white;
+  position: absolute;
+  top: 0;
+  left: 4px;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: none;
+  font-weight: bold;
+  background-color: black;
+  color: white;
+}
+
+.edit-btn {
+  background-color: green;
+  margin: 0px 15px;
+}
+
+.delete-btn {
+  background-color: red;
 }

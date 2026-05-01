@@ -6,16 +6,16 @@ import { Input } from "./components/Input";
 
 function App() {
   const [todos, setTodos] = useState([
-    {
-      task: "Task 1",
-      id: "pop",
-      state: "pending",
-    },
-    {
-      task: "Task 2",
-      id: "pop2",
-      state: "pending",
-    },
+    // {
+    //   task: "Task 1",
+    //   id: "pop",
+    //   state: "pending",
+    // },
+    // {
+    //   task: "Task 2",
+    //   id: "pop2",
+    //   state: "pending",
+    // },
   ]);
 
   return (
@@ -36,7 +36,9 @@ function App() {
           );
         })}
 
-        {todos.length === 0 && "Your Task Apper here"}
+        {todos.length === 0 && (
+          <p className="appear-msg">Your task appear here</p>
+        )}
       </div>
 
       {todos.length !== 0 && (

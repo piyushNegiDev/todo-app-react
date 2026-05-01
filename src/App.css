@@ -3,10 +3,11 @@ body {
 
   display: flex;
   justify-content: center;
+
+  background-color: rgb(40, 41, 68);
 }
 
 .app-container {
-  background-color: rgb(40, 41, 68);
   color: white;
 
   display: flex;
@@ -18,4 +19,8 @@ body {
   font-size: 40px;
   font-weight: bold;
   margin: 50px 0px;
+}
+
+.appear-msg {
+  font-size: 30px;
 }

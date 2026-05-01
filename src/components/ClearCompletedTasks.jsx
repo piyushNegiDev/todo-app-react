@@ -1,3 +1,5 @@
+import "./ClearCompletedTasks.css";
+
 export function ClearCompletedTasks({ todos, setTodos }) {
   function clearCompleted() {
     const updateTodos = todos.filter((todo) => {
@@ -12,7 +14,9 @@ export function ClearCompletedTasks({ todos, setTodos }) {
 
   return (
     <div className="clear-completed-btn-container">
-      <button onClick={clearCompleted}>Clear Completed</button>
+      <button className="clear-completed-btn" onClick={clearCompleted}>
+        Clear Completed
+      </button>
     </div>
   );
 }
