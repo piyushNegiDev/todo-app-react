@@ -1,9 +1,21 @@
 import { useState } from "react";
 import "./App.css";
 import { Tasks } from "./components/Tasks";
+import { ClearCompletedTasks } from "./components/ClearCompletedTasks";
 
 function App() {
-  const [todos, setTodos] = useState([]);
+  const [todos, setTodos] = useState([
+    {
+      task: "Task 1",
+      id: "pop",
+      state: "pending",
+    },
+    {
+      task: "Task 2",
+      id: "pop2",
+      state: "pending",
+    },
+  ]);
 
   const [inputValue, setInputValue] = useState("");
 
@@ -12,7 +24,7 @@ function App() {
       {
         task: inputValue,
         id: crypto.randomUUID(),
-        state: "active",
+        state: "pending",
       },
       ...todos,
     ]);
@@ -22,29 +34,37 @@ function App() {
   return (
     <>
       <div className="app-container">
+        <p>Todo</p>
         <div className="input-container">
           <input
             type="text"
             value={inputValue}
             onChange={(event) => {
               setInputValue(event.target.value);
-              console.log(inputValue);
             }}
             placeholder="Enter todo here"
           />
           <button onClick={addToDo}>Add +</button>
         </div>
 
-        {todos.map((todo) => {
-          return (
-            <Tasks
-              todo={todo}
-              todos={todos}
-              setTodos={setTodos}
-              key={todo.id}
-            />
-          );
-        })}
+        <div className="todo-container">
+          {todos.map((todo) => {
+            return (
+              <Tasks
+                todo={todo}
+                todos={todos}
+                setTodos={setTodos}
+                key={todo.id}
+              />
+            );
+          })}
+
+          {todos.length === 0 && "Your Task Apper here"}
+        </div>
+
+        {todos.length !== 0 && (
+          <ClearCompletedTasks todos={todos} setTodos={setTodos} />
+        )}
       </div>
     </>
   );
