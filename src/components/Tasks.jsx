@@ -2,7 +2,6 @@ import { useState } from "react";
 import "./Tasks.css";
 
 export function Tasks({ todo, todos, setTodos }) {
-  const [completed, setCompleted] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
   const [updatedValue, setUpdateValue] = useState("");
 
@@ -55,7 +54,7 @@ export function Tasks({ todo, todos, setTodos }) {
       />
 
       <span
-        className={completed ? "completed task" : "task"}
+        className={todo.state === "completed" ? "completed task" : "task"}
         style={{ display: !isUpdating ? "inline-block" : "none" }}
       >
         {todo.task}
@@ -64,10 +63,8 @@ export function Tasks({ todo, todos, setTodos }) {
       <input
         className="checkbox"
         type="checkbox"
-        checked={completed}
-        onChange={() => {}}
-        onClick={(event) => {
-          setCompleted(event.target.checked);
+        checked={todo.state === "completed"}
+        onChange={(event) => {
           updateTaskState(event.target.checked);
         }}
       />
@@ -75,8 +72,10 @@ export function Tasks({ todo, todos, setTodos }) {
       <button
         className="edit-btn"
         onClick={() => {
+          if (isUpdating) {
+            updateTodo();
+          }
           setIsUpdating((prev) => !prev);
-          updateTodo();
         }}
       >
         {isUpdating ? "Save" : "Edit"}

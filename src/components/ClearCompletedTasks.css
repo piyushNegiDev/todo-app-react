@@ -1,9 +1,53 @@
 .clear-completed-btn {
-  padding: 10px 20px;
-  font-size: 16px;
-  border-radius: 10px;
-  border: 1px solid white;
-  font-weight: bold;
-  background-color: black;
+  padding: clamp(10px, 2vw, 14px) clamp(16px, 4vw, 24px);
+  font-size: clamp(12px, 2.5vw, 16px);
+  border-radius: 8px;
+  border: 2px solid #ef4444;
+  font-weight: 600;
+  background-color: transparent;
+  color: #ef4444;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+.clear-completed-btn:hover {
+  background-color: #ef4444;
   color: white;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.clear-completed-btn:active {
+  transform: scale(0.98);
+}
+
+/* Mobile Styles - Small phones (320px and up) */
+@media (max-width: 480px) {
+  .clear-completed-btn {
+    width: 90%;
+    margin: 20px auto 30px;
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+}
+
+/* Tablet Styles (481px to 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .clear-completed-btn {
+    margin-top: 25px;
+    margin-bottom: 30px;
+    padding: 11px 20px;
+  }
+}
+
+/* Desktop Styles (769px and up) */
+@media (min-width: 769px) {
+  .clear-completed-btn {
+    margin-top: 30px;
+  }
 }

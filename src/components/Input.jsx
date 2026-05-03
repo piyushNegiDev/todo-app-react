@@ -1,17 +1,18 @@
 import { useState } from "react";
 import "./Input.css";
 
-export function Input({ todos, setTodos }) {
+export function Input({ setTodos }) {
   const [inputValue, setInputValue] = useState("");
 
   function addToDo() {
-    setTodos([
+    if (!inputValue.trim()) return;
+    setTodos((prev) => [
       {
         task: inputValue,
         id: crypto.randomUUID(),
         state: "pending",
       },
-      ...todos,
+      ...prev,
     ]);
     setInputValue("");
   }
@@ -27,7 +28,9 @@ export function Input({ todos, setTodos }) {
         }}
         placeholder="Enter todo here"
       />
-      <button className="add-btn" onClick={addToDo}>Add +</button>
+      <button className="add-btn" onClick={addToDo}>
+        Add +
+      </button>
     </div>
   );
 }

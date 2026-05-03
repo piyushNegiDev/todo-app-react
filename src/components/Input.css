@@ -1,27 +1,109 @@
-.input::placeholder {
-  color: white;
-}
-
 .input-container {
-  margin-bottom: 50px;
+  margin-bottom: 40px;
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .input {
-    color: white;
-  padding: 13px 50px;
-  font-size: 18px;
+  color: white;
+  padding: clamp(10px, 2vw, 15px) clamp(12px, 4vw, 20px);
+  font-size: clamp(14px, 3vw, 18px);
   text-align: center;
-  border-radius: 10px;
-  border: 1px solid white;
-  background-color: black;
-  margin-right: 20px;
+  border-radius: 8px;
+  border: 2px solid #667eea;
+  background-color: #1a1a2e;
+  transition: all 0.3s ease;
+  min-height: 44px;
+  flex: 1;
+  min-width: 150px;
+}
+
+.input::placeholder {
+  color: #a0a0b0;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #764ba2;
+  box-shadow: 0 0 12px rgba(118, 75, 162, 0.4);
+  background-color: #242438;
 }
 
 .add-btn {
-  padding: 13px 20px;
-  font-size: 18px;
-  border-radius: 10px;
-  border: 1px solid white;
-  background-color: black;
+  padding: clamp(10px, 2vw, 15px) clamp(16px, 4vw, 24px);
+  font-size: clamp(14px, 3vw, 18px);
+  border-radius: 8px;
+  border: 2px solid #667eea;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.add-btn:active {
+  transform: translateY(0);
+}
+
+/* Mobile Styles - Small phones (320px and up) */
+@media (max-width: 480px) {
+  .input-container {
+    gap: 8px;
+    margin-bottom: 30px;
+    flex-direction: column;
+  }
+
+  .input {
+    width: 100%;
+    min-width: unset;
+    padding: 12px 16px;
+  }
+
+  .add-btn {
+    width: 100%;
+    padding: 12px 16px;
+  }
+}
+
+/* Tablet Styles (481px to 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .input-container {
+    gap: 10px;
+    margin-bottom: 35px;
+  }
+
+  .input {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .add-btn {
+    padding: 12px 20px;
+  }
+}
+
+/* Desktop Styles (769px and up) */
+@media (min-width: 769px) {
+  .input-container {
+    gap: 15px;
+    margin-bottom: 50px;
+    flex-wrap: nowrap;
+  }
+
+  .input {
+    flex: 1;
+    min-width: 200px;
+    max-width: 400px;
+  }
 }

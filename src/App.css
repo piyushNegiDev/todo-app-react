@@ -1,26 +1,80 @@
 body {
-  height: 100vh;
-
+  min-height: 100vh;
   display: flex;
   justify-content: center;
-
-  background-color: rgb(40, 41, 68);
+  align-items: flex-start;
+  background: linear-gradient(135deg, #282944 0%, #1a1a2e 100%);
+  padding: 20px;
 }
 
 .app-container {
   color: white;
-
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
+  max-width: 800px;
 }
 
 .todo-heading {
-  font-size: 40px;
+  font-size: clamp(28px, 8vw, 48px);
   font-weight: bold;
-  margin: 50px 0px;
+  margin: 30px 0;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .appear-msg {
-  font-size: 30px;
+  font-size: clamp(18px, 5vw, 28px);
+  text-align: center;
+  color: #a0a0b0;
+  margin: 20px 0;
+}
+
+/* Mobile Styles - Small phones (320px and up) */
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  .app-container {
+    padding: 10px;
+  }
+
+  .todo-heading {
+    margin: 20px 0 15px;
+  }
+}
+
+/* Tablet Styles (481px to 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  body {
+    align-items: center;
+  }
+
+  .app-container {
+    padding: 20px;
+  }
+
+  .todo-heading {
+    margin: 40px 0;
+  }
+}
+
+/* Desktop Styles (769px and up) */
+@media (min-width: 769px) {
+  body {
+    align-items: center;
+  }
+
+  .app-container {
+    padding: 40px;
+  }
+
+  .todo-heading {
+    margin: 50px 0;
+  }
 }

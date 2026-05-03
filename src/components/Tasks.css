@@ -1,67 +1,183 @@
 .todo {
-  margin-bottom: 30px;
+  margin-bottom: 20px;
   display: flex;
+  flex-direction: row;
   align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+  justify-content: center;
 }
 
 .task {
-  font-size: 20px;
-  margin: 0px 20px;
-  width: 500px;
-  border: 1px solid white;
-  background-color: black;
-  padding: 10px 20px;
-  border-radius: 10px;
+  font-size: clamp(14px, 3vw, 18px);
+  padding: 12px 16px;
+  width: 100%;
+  max-width: 220px;
+  max-height: 400px;
+  overflow: auto;
+  border: 2px solid #667eea;
+  background-color: #1a1a2e;
+  border-radius: 8px;
   text-align: center;
+  color: white;
+  transition: all 0.3s ease;
+  word-break: break-word;
+}
+
+.task:hover {
+  border-color: #764ba2;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
 }
 
 .completed {
   text-decoration: line-through;
+  opacity: 0.6;
+  color: #a0a0b0;
 }
 
 .update-input {
-  width: 50px;
+  width: clamp(40px, 12vw, 70px);
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid #667eea;
+  background-color: #0f0f1e;
+  color: white;
+  border-radius: 6px;
+  text-align: center;
+  transition: border-color 0.3s ease;
+}
+
+.update-input:focus {
+  outline: none;
+  border-color: #764ba2;
+  box-shadow: 0 0 8px rgba(118, 75, 162, 0.3);
 }
 
 input[type="checkbox"] {
-  appearance: none; /* Hide default */
+  appearance: none;
   width: 20px;
   height: 20px;
-  border: 2px solid white;
+  min-width: 20px;
+  border: 2px solid #667eea;
   border-radius: 4px;
   position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+input[type="checkbox"]:hover {
+  border-color: #764ba2;
 }
 
 input[type="checkbox"]:checked {
-  background-color: #007bff;
-  border-color: #007bff;
+  background-color: #667eea;
+  border-color: #667eea;
 }
 
-/* Custom checkmark using ::after */
 input[type="checkbox"]:checked::after {
   content: "✓";
   color: white;
   position: absolute;
-  top: 0;
+  top: -2px;
   left: 4px;
+  font-weight: bold;
 }
 
 .edit-btn,
 .delete-btn {
-  padding: 10px 20px;
-  font-size: 16px;
-  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: clamp(12px, 2.5vw, 16px);
+  border-radius: 6px;
   border: none;
-  font-weight: bold;
-  background-color: black;
-  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .edit-btn {
-  background-color: green;
-  margin: 0px 15px;
+  background-color: #10b981;
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: #059669;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
 }
 
 .delete-btn {
-  background-color: red;
+  background-color: #ef4444;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #dc2626;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+/* Mobile Styles - Small phones (320px and up) */
+@media (max-width: 480px) {
+  .todo {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+  }
+
+  .task {
+    max-width: 100%;
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+
+  .edit-btn,
+  .delete-btn {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .update-input {
+    width: 100%;
+  }
+}
+
+/* Tablet Styles (481px to 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .todo {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .task {
+    max-width: 180px;
+    font-size: 15px;
+  }
+
+  .edit-btn,
+  .delete-btn {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+}
+
+/* Desktop Styles (769px and up) */
+@media (min-width: 769px) {
+  .todo {
+    flex-wrap: nowrap;
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
+  .task {
+    max-width: 250px;
+  }
+
+  .edit-btn,
+  .delete-btn {
+    padding: 10px 18px;
+  }
 }
